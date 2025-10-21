@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cupcake">
+<head data-theme="coffee">
+      <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="F.R. Luxury Cars">
+  <meta name="description" content="Drive the Riviera in style. Rent Lamborghini, Porsche, Mercedes AMG, Ferrari, Bentley and more across Nice, Cannes, Monaco and Saint‑Tropez.">
+  <meta name="keywords" content="luxury cars, car rental, supercar hire, Lamborghini, Porsche, Ferrari, AMG, Bentley, French Riviera, Nice, Cannes, Monaco, Saint-Tropez">
+
+<!-- Open Graph (for social media previews) -->
+  <meta property="og:title" content="F.R. Luxury Cars">
+  <meta property="og:description" content="Experience the Côte d’Azur behind the wheel of the world’s most prestigious cars.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luxuryrentalcar.com">
+  <meta property="og:image" content="https://luxuryrentalcar.com/Image/24.jpg">
+
+<!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="F.R. Luxury Cars">
+  <meta name="twitter:description" content="Drive the Riviera in style with Lamborghini, Porsche, Ferrari, AMG and more.">
+  <meta name="twitter:image" content="https://luxuryrentalcar.com/Image/24.jpg">
+  <meta name="twitter:site" content="@luxuryrentalcar">
+
+<!-- Favicon and App Icons -->
+<!-- <link rel="icon" href="/favicon.ico"> -->
+<link rel="apple-touch-icon" sizes="180x180" href="/Image/favicon_io/apple-touch-icon.jpg">
+<link rel="icon" type="image/jpg" sizes="32x32" href="/Image/favicon_io/favicon-32x32.jpg">
+<link rel="icon" type="image/jpg" sizes="16x16" href="/Image/favicon_io/favicon-16x16.jpg">
+<link rel="manifest" href="/Image/favicon_io/site.webmanifest">
+<!-- Canonical URL -->
+<link rel="alternate" hreflang="en" href="https://luxuryrentalcar.com/">
+ <link rel="alternate" hreflang="fr" href="https://luxuryrentalcar.com/fr/">
+
+
+<link rel="canonical" href="https://luxuryrentalcar.com/">   
+
+<!-- FONTSHARE & GOOGLE FONT -->
+ <link href="https://api.fontshare.com/v2/css?f[]=zodiak@101,301&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barriecito&family=Bebas+Neue&family=Berkshire+Swash&family=Bungee+Hairline&family=Caveat:wght@400..700&family=Cinzel:wght@400..900&family=Creepster&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Gruppo&family=Julius+Sans+One&family=Karla:ital,wght@0,200..800;1,200..800&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Miltonian+Tattoo&family=Mr+Dafoe&family=Oswald:wght@200..700&family=Protest+Revolution&family=Rowdies:wght@300;400;700&family=Rubik+Bubbles&family=Rubik+Glitch&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css"> 
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<!-- Tailwind -->
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<!-- JS libs -->
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+       <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+       <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+       <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>     
+     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+<title>F.R. Luxury Cars</title>
+
+   
+</head>
+<body class="dm-sans">
+
+  <!-- Loading Screen -->
+  <div id="loader" class="fixed pointer-events-none inset-0 bg-white grid items-center mx-auto max-w-7xl  justify-center  z-50">
+    <!-- <span class="top-0 loading loading-spinner text-primary"></span> -->
+
+    <div style="background: url(./Image/LOGO/1.png); background-size: cover; " class="h-100 w-100 bg-contain "></div>
+  </div>
+
+  <!-- Main Content -->
+<div id="smooth-wrapper">
+<div id="smooth-content">
+
+<header >
+  <nav aria-label="Global" class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8">
+    <a href="#" onclick="window.location.reload()" class="-m-1.5 p-1.5">
+      <span class="sr-only">F.R. Luxury Cars</span>
+      <img src="./Image/LOGO/1.png" alt="" class="h-[10vh] w-full dark:hidden" />
+      <img src="./Image/LOGO/1.png" alt="" class="h-[10vh] w-full not-dark:hidden" />
+    </a>
+    <div class="flex lg:hidden">
+      <button type="button" command="show-modal" commandfor="mobile-menu" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5  ">
+        <span class="sr-only">Open main menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
+          <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+    <div class="hidden lg:flex lg:gap-x-12">
+      <a href="#Cars" class="text-sm/6 font-semibold ">Our Cars</a>
+      <a href="#team" class="text-sm/6 font-semibold ">Team</a>
+      <a href="#gallery" class="text-sm/6 font-semibold ">Gallery</a>
+      <a href="#about" class="text-sm/6 font-semibold ">About</a>
+      <a href="#contact" class="text-sm/6 font-semibold ">Contact <span aria-hidden="true">&rarr;</span></a>
+
+
+    </div>
+  </nav>
+  <el-dialog>
+    <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
+      <div tabindex="0" class="fixed inset-0 focus:outline-none">
+        <el-dialog-panel class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto  p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10  dark:sm:ring-gray-100/10">
+          <div class="flex items-center justify-between">
+            <a href="#" class="-m-1.5 p-1.5">
+              <span class="sr-only">Your Company</span>
+              <img src="./Image/favicon_io/apple-touch-icon.jpg" alt="" class="h-8 w-auto dark:hidden" />
+              <img src="./Image/favicon_io/apple-touch-icon.jpg" alt="" class="h-8 w-auto not-dark:hidden" />
+            </a>
+            <button type="button" command="close" commandfor="mobile-menu" class="-m-2.5 rounded-md p-2.5  ">
+              <span class="sr-only">Close menu</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
+                <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="mt-6 flow-root">
+            <div class="-my-6 divide-y divide-gray-500/10 dark:divide-white/10">
+              <div class="space-y-2 py-6">
+                <a href="#Cars" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold hover:bg-gray-50  dark:hover:/5">Our Cars</a>
+                <a href="#team" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold hover:bg-gray-50  dark:hover:/5">Team</a>
+                <a href="#gallery" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold hover:bg-gray-50  dark:hover:/5">Gallery</a>
+                <a href="#about" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold hover:bg-gray-50  dark:hover:/5">About</a>
+              </div>
+              <div class="py-6">
+                <a href="#contact" class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold hover:bg-gray-50  dark:hover:/5">Contact <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </div>
+        </el-dialog-panel>
+      </div>
+    </dialog>
+  </el-dialog>
+</header>
+
+
+  <main id="main-content"  class="isolate overflow-hidden">
+        <!-- <img src="./Image/16.jpg" alt="" class="absolute inset-0 -z-10 size-full object-cover not-dark:hidden" /> -->
+    <!-- <img src="./Image/16.jpg" alt="" class="absolute inset-0 -z-10 size-full object-cover opacity-10 dark:hidden" /> -->
+  
+          <h2 style="width: 100%; " class=" row pointer-events-none zodiak absolute aspect-[26/25] text-[12vw] justify-center -z-60 flex overflow-hidden lg:top-[10vh] top-[15vh] ">F.R. LUXURY CARS</h2>
+
+    <!-- Hero section -->
+    <div class="relative isolate ">
+    
+      <svg aria-hidden="true" class="absolute inset-x-0 top-0 -z-10 h-256 w-full mask-[radial-gradient(32rem_32rem_at_center,white,transparent)] stroke-gray-200 dark:stroke-white/10">
+        <defs>
+          <pattern id="1f932ae7-37de-4c0a-a8b0-a6e3b4d44b84" width="200" height="200" x="50%" y="-1" patternUnits="userSpaceOnUse">
+            <path d="M.5 200V.5H200" fill="none" />
+          </pattern>
+        </defs>
+        <svg x="50%" y="-1" class="overflow-visible fill-gray-50 dark:fill-gray-800">
+          <path d="M-200 0h201v201h-201Z M600 0h201v201h-201Z M-400 600h201v201h-201Z M200 800h201v201h-201Z" stroke-width="0" />
+        </svg>
+        <rect width="100%" height="100%" fill="url(#1f932ae7-37de-4c0a-a8b0-a6e3b4d44b84)" stroke-width="0" />
+      </svg>
+      <div aria-hidden="true" class="absolute top-0 right-0 left-1/2 -z-10 -ml-24 transform-gpu overflow-hidden blur-3xl lg:ml-24 xl:ml-48">
+        <div style="clip-path: polygon(63.1% 29.5%, 100% 17.1%, 76.6% 3%, 48.4% 0%, 44.6% 4.7%, 54.5% 25.3%, 59.8% 49%, 55.2% 57.8%, 44.4% 57.2%, 27.8% 47.9%, 35.1% 81.5%, 0% 97.7%, 39.2% 100%, 35.2% 81.4%, 97.2% 52.8%, 63.1% 29.5%)" class="aspect-801/1036 w-200.25 bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30"></div>
+      </div>
+      <div class="overflow-hidden">
+        <div class="mx-auto max-w-7xl px-6 pt-32 pb-10 sm:pt-32 lg:px-8 lg:pt-16">
+          <div class="mx-auto max-w-2xl gap-x-14 lg:mx-0 lg:flex lg:max-w-none lg:items-center">
+            <div class="   relative w-full lg:max-w-xl lg:shrink-0 xl:max-w-xl">
+              <h1 class=" gs_reveal_split lg:text-[120px] leading-[110%] text-[60px] font-semibold tracking-tight  text-pretty  ">Drive the Riviera in Style</span></h1>
+            </div>
+
+            <div class="mt-14 flex justify-end gap-8 sm:-mt-44 sm:justify-start sm:pl-20 lg:mt-0 lg:pl-0 gs_reveal">
+              <div class="ml-auto w-54 flex-none space-y-8 pt-32 sm:ml-0 sm:pt-80 lg:order-last lg:pt-36 xl:order-0 xl:pt-80">
+                <div class="relative" >
+                  <img src="./Image/16.jpg" alt="" class="skewImage aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg dark:bg-gray-700/5" />
+                  <div class="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10"></div>
+                </div>
+              </div>
+              <div class="mr-auto w-54 flex-none space-y-8 sm:mr-0 sm:pt-52 lg:pt-36">
+                <div class="relative" >
+                  <img src="./Image/3.jpg" alt="" class="skewImage aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg dark:bg-gray-700/5" />
+                  <div class="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10"></div>
+                </div>
+                <div class="relative" >
+                  <img src="./Image/12.jpg" alt="" class="skewImage aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg dark:bg-gray-700/5" />
+                  <div class="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10"></div>
+                </div>
+              </div>
+              <div class="w-54 flex-none space-y-8 pt-32 sm:pt-0">
+                <div class="relative" >
+                  <img src="./Image/15.jpg" alt="" class="skewImage aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg dark:bg-gray-700/5" />
+                  <div class="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10"></div>
+                </div>
+                <div class="relative" >
+                  <img src="./Image/6.jpg" alt="" class="skewImage aspect-2/3 w-full rounded-xl bg-gray-900/5 object-cover shadow-lg dark:bg-gray-700/5" />
+                  <div class="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="mt-32 overflow-hidden sm:mt-40">
+      <div class="mx-auto max-w-7xl px-6 lg:flex lg:px-8">
+        <div class="mx-auto grid max-w-2xl grid-cols-1 gap-x-12 gap-y-16 lg:mx-0 lg:max-w-none lg:min-w-full lg:flex-none lg:gap-y-8">
+          <div class=" lg:col-end-1 lg:w-full lg:max-w-lg lg:pb-8">
+            <h2 id="about" class="dm-sans text-sm font-semibold tracking-tight sm:text-sm ">Your Luxury Car Partner on the Riviera</h2>
+            <p class="gs_reveal_maskedLine text-[30px] leading-[120%] mt-6 text-xl/8  ">From Cannes to Saint‑Tropez, we provide an unmatched supercar rental experience for those who demand elegance, performance and impeccable service. Our fleet is curated for connoisseurs who appreciate the art of driving as much as the destination itself.</p>
+          </div>
+          <div class="flex flex-wrap items-start justify-end gap-6 sm:gap-8 lg:contents ">
+            <div  class=" gs_reveal relative overflow-hidden lg:h-[100%] rounded-2xl  w-0 flex-auto lg:ml-auto lg:w-auto lg:flex-none lg:self-end">
+              <img src="./Image/12.jpg" alt="" class="parallalax lg:h-[140%] object-cover  aspect-7/5 w-148 max-w-none rounded-2xl bg-gray-50 object-cover max-sm:w-120 dark:bg-gray-800" />
+            </div>
+            <div class="contents lg:col-span-2 lg:col-end-2 lg:ml-auto lg:flex lg:w-148 lg:items-start lg:justify-end lg:gap-x-8">
+              <div  class=" gs_reveal relative overflow-hidden  rounded-2xl   order-first flex w-64 flex-none justify-end self-end max-sm:w-40 lg:w-auto">
+                <img src="./Image/6.jpg" alt="" class="parallalax  object-cover  aspect-4/3 w-[24rem] max-w-none flex-none rounded-2xl bg-gray-50 object-cover dark:bg-gray-800" />
+              </div>
+              <div  class=" gs_reveal relative overflow-hidden lg:h-[100%] h-[100%] rounded-2xl  flex w-96 flex-auto justify-end lg:w-auto lg:flex-none">
+                <img src="./Image/7.jpg" alt="" class="parallalax lg:h-[120%] h-[120%] object-cover  aspect-7/5 w-148 max-w-none flex-none rounded-2xl bg-gray-50 object-cover max-sm:w-120 dark:bg-gray-800" />
+              </div>
+              <div  class=" gs_reveal relative overflow-hidden  rounded-2xl  hidden sm:block sm:w-0 sm:flex-auto lg:w-auto lg:flex-none">
+                <img src="./Image/2.jpg" alt="" class="parallalax   object-cover  aspect-4/3 w-[24rem] max-w-none rounded-2xl bg-gray-50 object-cover dark:bg-gray-800" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+   
+ 
+    
+     <!-- Cars section -->
+    <div  class=" mx-auto mt-32 max-w-7xl px-6 sm:mt-40 lg:px-8">
+      <div class=" mx-auto max-w-2xl lg:mx-0 lg:max-w-none">
+        <h2 id="Cars" class=" dm-sans text-sm font-semibold tracking-tight text-balance sm:text-sm ">Our Cars for Rent</h2>
+        <p class=" gs_reveal_maskedLine text-[30px] leading-[120%] mt-2 text-lg/8 text-gray-900 ">Exclusive cars for exclusive moments. Daily rentals with delivery anywhere on the Riviera.</p>
+      </div>
+    
+    
+    <div class="button-cont flex flex-wrap justify-center items-center mt-6 gap-6 mb-8">
+  <button class="btn prev">prev</button>
+  <button class="btn next">next</button>
+</div>
+<div class="wrapper  h-screen w-[100%] relative flex items-center gap-4   overflow-hidden">
+ 
+  <div class="box flex-shrink-0  h-[100%]   p-2 w-[100%] lg:w-[50vw] flex-shrink-0  p-2">
+      <div class="  px-4 py-5 sm:p-6 bg-gray-200/90 rounded-2xl">
+            <article class="relative isolate flex flex-col justify-end overflow-hidden rounded-2xl bg-gray-900 px-8 pt-80 pb-8 sm:pt-48 lg:pt-80 dark:bg-gray-800">
+          <img src="./Image/services/2.jpg" alt="" class="absolute inset-0 -z-10 size-full object-cover" />
+          <div class="absolute inset-0 -z-10 bg-linear-to-t from-gray-900 via-gray-900/40 dark:from-black/80 dark:via-black/40"></div>
+          <div class="absolute inset-0 -z-10 rounded-2xl inset-ring inset-ring-gray-900/10 dark:inset-ring-white/10"></div>
+        </article>
+        <div class="divide-y divide-gray-200 overflow-hidden rounded-lg bg-white shadow-sm dark:divide-white/10 dark:bg-gray-800/50 dark:shadow-none dark:outline dark:-outline-offset-1 dark:outline-white/10">
+  </div>
+  <div class="px-4 py-4 sm:px-6">
+        <h3 class="mt-3 text-lg/6 font-semibold  dark:text-gray-900 items-center flex justify-center">
+              <!-- <span class="absolute  inset-0"></span> -->
+            Lamborghini Huracán EVO
+          </h3>
+        <div class=" mt-3 items-center    dark:text-gray-900">
+            <p class="text-base text-center">640 hp • 0–100 km/h in 2.9 s • From €1,490 / day • Pure adrenaline in motion.</p>       
+          </div>
+                        <span class="ml-auto  mt-6 btn cursor-pointer">VIEW DETAILS</span>
+
+  </div>
+</div>
+  </div>
+
+  <div class="box flex-shrink-0  h-[100%]   p-2 w-[100%] lg:w-[50vw] flex-shrink-0  p-2">
+    <div class=" px-4 py-5 sm:p-6 bg-gray-200/90 rounded-2xl">
+            <article class="relative isolate flex flex-col justify-end overflow-hidden rounded-2xl bg-gray-900 px-8 pt-80 pb-8 sm:pt-48 lg:pt-80 dark:bg-gray-800">
+          <img src="./Image/services/3.jpg" alt="" class="absolute inset-0 -z-10 size-full object-cover" />
+          <div class="absolute inset-0 -z-10 bg-linear-to-t from-gray-900 via-gray-900/40 dark:from-black/80 dark:via-black/40"></div>
+          <div class="absolute inset-0 -z-10 rounded-2xl inset-ring inset-ring-gray-900/10 dark:inset-ring-white/10"></div>
+        </article>
+        <div class="divide-y divide-gray-200 overflow-hidden rounded-lg bg-white shadow-sm dark:divide-white/10 dark:bg-gray-800/50 dark:shadow-none dark:outline dark:-outline-offset-1 dark:outline-white/10">
+  </div>
+  <div class="px-4 py-4 sm:px-6">
+        <h3 class="mt-3 text-lg/6 font-semibold flex justify-center  dark:text-gray-900">
+              <span class="absolute inset-0"></span>
+              Porsche 911 Carrera S
+          </h3>
+        <div class="flex mt-3  items-center justify-center text-base  dark:text-gray-900">
+            <p class="text-base text-center">450 hp • 0–100 km/h in 3.7 s • From €690 / day • Timeless design meets modern power.</p>
+          </div>
+                        <span class="ml-auto  mt-6 btn cursor-pointer">VIEW DETAILS</span>
+
+  </div>
+</div>
+  </div>
+  <div class="box flex-shrink-0  h-[100%]   p-2 w-[100%] lg:w-[50vw] flex-shrink-0  p-2">
+         <div class="  px-4 py-5 sm:p-6 bg-gray-200/90 rounded-2xl">
+            <article class="relative isolate flex flex-col justify-end overflow-hidden rounded-2xl bg-gray-900 px-8 pt-80 pb-8 sm:pt-48 lg:pt-80 dark:bg-gray-800">
+          <img src="./Image/services/7.jpg" alt="" class="absolute inset-0 -z-10 size-full object-cover" />
+          <div class="absolute inset-0 -z-10 bg-linear-to-t from-gray-900 via-gray-900/40 dark:from-black/80 dark:via-black/40"></div>
+          <div class="absolute inset-0 -z-10 rounded-2xl inset-ring inset-ring-gray-900/10 dark:inset-ring-white/10"></div>
+        </article>
+        <div class="divide-y divide-gray-200 overflow-hidden rounded-lg bg-white shadow-sm dark:divide-white/10 dark:bg-gray-800/50 dark:shadow-none dark:outline dark:-outline-offset-1 dark:outline-white/10">
+  </div>
+  <div class="px-4 py-4 sm:px-6">
+    <!-- Content goes here -->
+        <h3 class="mt-3 text-lg/6 font-semibold flex justify-center   dark:text-gray-900">
+              <span class="absolute inset-0 "></span>
+              Mercedes AMG GT Roadster
+          </h3>
+        <div class="flex justify-center mt-3    text-base  dark:text-gray-900">
+            <p class="text-base text-center" >530 hp • 0–100 km/h in 3.9 s • From €890 / day • The ultimate open‑air grand tourer.</p>
+        
+        </div>
+                      <span class="ml-auto  mt-6 btn cursor-pointer">VIEW DETAILS</span>
+
+  </div>
+</div>
+  </div>
+  <div class="box flex-shrink-0  h-[100%]   p-2 w-[100%] lg:w-[50vw] flex-shrink-0  p-2">
+     <div class="  px-4 py-5 sm:p-6 bg-gray-200/90 rounded-2xl">
+
+            <article class="relative isolate flex flex-col justify-end overflow-hidden rounded-2xl bg-gray-900 px-8 pt-80 pb-8 sm:pt-48 lg:pt-80 dark:bg-gray-800">
+          <img src="./Image/services/5.jpg" alt="" class="absolute inset-0 -z-10 size-full object-cover" />
+          <div class="absolute inset-0 -z-10 bg-linear-to-t from-gray-900 via-gray-900/40 dark:from-black/80 dark:via-black/40"></div>
+          <div class="absolute inset-0 -z-10 rounded-2xl inset-ring inset-ring-gray-900/10 dark:inset-ring-white/10"></div>
+        </article>
+        <div class="divide-y divide-gray-200 overflow-hidden rounded-lg bg-white shadow-sm dark:divide-white/10 dark:bg-gray-800/50 dark:shadow-none dark:outline dark:-outline-offset-1 dark:outline-white/10">
+  </div>
+  <div class="px-4 py-4 sm:px-6 ">
+
+    <h3 class="mt-3 text-lg/6 font-semibold  dark:text-gray-900 items-center flex justify-center">
+              <!-- <span class="absolute  inset-0"></span> -->
+             Ferrari F8 Tributo
+          </h3>
+        <div class=" mt-3 items-center dark:text-gray-900">
+            <p class="text-base text-center">710 hp • 0–100 km/h in 2.8 s • From €1,790 / day • Exhilaration redefined.</p>
+                
+          </div>
+                        <span class="ml-auto  mt-6 btn cursor-pointer">VIEW DETAILS</span>
+
+  </div>
+
+</div>
+  </div>
+  <div class="box flex-shrink-0  h-[100%]   p-2 w-[100%] lg:w-[50vw] flex-shrink-0  p-2">
+  <div class=" px-4 py-5 sm:p-6 bg-gray-200/90 rounded-2xl">
+            <article class="relative isolate flex flex-col justify-end overflow-hidden rounded-2xl bg-gray-900 px-8 pt-80 pb-8 sm:pt-48 lg:pt-80 dark:bg-gray-800">
+          <img src="./Image/services/1.jpg" alt="" class="absolute inset-0 -z-10 size-full object-cover" />
+          <div class="absolute inset-0 -z-10 bg-linear-to-t from-gray-900 via-gray-900/40 dark:from-black/80 dark:via-black/40"></div>
+          <div class="absolute inset-0 -z-10 rounded-2xl inset-ring inset-ring-gray-900/10 dark:inset-ring-white/10"></div>
+        </article>
+        <div class="divide-y divide-gray-200 overflow-hidden rounded-lg bg-white shadow-sm dark:divide-white/10 dark:bg-gray-800/50 dark:shadow-none dark:outline dark:-outline-offset-1 dark:outline-white/10">
+  </div>
+  <div class="px-4 py-4 sm:px-6">
+        <h3 class="mt-3 text-lg/6 font-semibold flex justify-center  dark:text-gray-900">
+              <span class="absolute inset-0"></span>
+              Bentley Continental GTC
+          </h3>
+        <div class="flex mt-3  items-center justify-center text-base  dark:text-gray-900">
+            <p class="text-base text-center">V8 • 0–100 km/h in 4.0 s • From €790 / day • Effortless grand touring elegance.</p>
+          </div>
+                        <span class="ml-auto  mt-6 btn cursor-pointer">VIEW DETAILS</span>
+
+  </div>
+</div>
+  </div>
+
+ 
+</div>
+    </div>
+    
+
+<!-- ANIMATION SENTENCE INFINITE -->
+    <section  class="mwg_effect024 pt-12 pb-11 sm:pt-12 sm:pb-2 xl:pb-13 isolate">
+  
+    <div class="pin-height" >
+        <div class="container">
+            <div class="sentences">
+                <div class="sentence sentence1">
+                    <p>
+                        <span>Luxury Cars . </span>
+                        <img class="glyph" src="assets/medias/glyph.svg" alt="">
+                        <span> Car Rental . </span>
+                        <img class="glyph" src="assets/medias/glyph.svg" alt="">
+                        <span> Premium Service . </span>
+                        <img class="glyph" src="assets/medias/glyph.svg" alt="">
+                        <span> Exclusive Collection . </span>
+                        <img class="glyph" src="assets/medias/glyph.svg" alt="">
+                    </p>
+                </div>
+       
+            </div>
+            <div class="texts">
+                <p>Established 2020</p>
+                <p>Luxury Cars</p>
+                <p>Car Rental</p>
+                <p>Premium Service</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Content Section -->
+   <div class=" py-24 sm:py-32 ">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div id="gallery" class="mx-auto grid max-w-2xl grid-cols-1 items-start gap-x-8 gap-y-16 sm:gap-y-24 lg:mx-0 lg:max-w-none lg:grid-cols-2">
+      <div class="lg:pr-4">
+        <div class="relative overflow-hidden rounded-3xl bg-gray-900 px-6 pt-64 pb-9 shadow-2xl sm:px-12 lg:max-w-lg lg:px-8 lg:pb-8 xl:px-10 xl:pb-10 dark:bg-gray-800 dark:shadow-none dark:after:pointer-events-none dark:after:absolute dark:after:inset-0 dark:after:rounded-3xl dark:after:inset-ring dark:after:inset-ring-white/10">
+          <video src="./Image/VIDEOCONTENT.mp4" alt="video" alt="video1" type="mp4/video" autoplay loop muted class="absolute inset-0 size-full rounded-3xl object-cover brightness-125 saturate-0 " ></video>
+          <div class="absolute inset-0 bg-gray-900/40 mix-blend-multiply"></div>
+          <div aria-hidden="true" class="absolute top-1/2 left-1/2 -ml-16 -translate-x-1/2 -translate-y-1/2 transform-gpu blur-3xl">
+            <div style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)" class="aspect-1097/845 w-274.25 bg-linear-to-tr from-[#ff4694] to-[#776fff] opacity-40"></div>
+          </div>
+          <figure class="relative isolate">
+   
+            <video src="./Image/VIDEOCONTENT.mp4" alt="video" alt="video1" type="mp4/video" autoplay loop muted class="h-22 w-auto" ></video>
+      <p class="text-[16px] leading-[120%] mx-auto mt-6 max-w-xl text-lg/8 text-pretty text-gray-100 ">Discover the Côte d’Azur behind the wheel of the world’s most prestigious cars — from Monaco to Saint‑Tropez.</p>
+            <figcaption class="mt-6 text-sm/6 text-gray-900"><strong class="font-semibold text-white">Julien Moreau,</strong> Founder & CEO</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div>
+        <div class=" text-base/7  lg:max-w-lg ">
+          <h2 class="mt-2 text-sm font-semibold tracking-tight text-pretty sm:text-sm ">On a mission to deliver your perfect drive</h2>
+          <div class=" max-w-xl">
+            <p class="gs_reveal_maskedLine text-[30px] leading-[120%] mt-6">Every rental should feel like an event. With concierge delivery, tailored itineraries and a hand‑picked fleet, we craft seamless journeys across Nice, Cannes, Monaco and Saint‑Tropez.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+        <div class=" relative isolate overflow-hidden  ">
+  <div class="px-6 py-24 sm:py-32 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class=" gs_reveal_split dm-sans text-4xl font-semibold tracking-tight  text-balance sm:text-5xl ">Find your dream car. Book your drive today.</h2>
+
+<button onclick="window.open('#contact')" type="button" class="btn bg-gray-900 dark:text-white mt-12 p-12 rounded-md cursor-pointer px-3.5 sm:text-xl  text-5xl font-semibold text-grey-900 shadow-xs hover:bg-white-500 hover: focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-white-500 dark:shadow-none dark:focus-visible:outline-indigo-500 zodiak">Book Your Drive </button>
+
+    </div>
+  </div>
+  <svg viewBox="0 0 1024 1024" aria-hidden="true" class="absolute top-1/2 left-1/2 -z-10 size-256 -translate-x-1/2 mask-[radial-gradient(closest-side,white,transparent)]">
+    <circle r="512" cx="512" cy="512" fill="url(#8d958450-c69f-4251-94bc-4e091a323369)" fill-opacity="0.4" />
+    <defs>
+      <radialGradient id="8d958450-c69f-4251-94bc-4e091a323369">
+        <stop stop-color="#7775D6" />
+        <stop offset="1" stop-color="#FFFF" />
+      </radialGradient>
+    </defs>
+  </svg>
+</div>
+
+<!-- testimonials -->
+<div class=" gs_reveal  pt-24 pb-16 sm:pt-32 sm:pb-24 xl:pb-32 ">
+  <div class="bg-gray-700/20 carousel flex pb-20 sm:pb-24 xl:pb-0 dark:outline dark:outline-white/5">
+   
+   <div class="wrapper2 w-full flex overflow-hidden">
+ 
+   
+    <div class="mx-auto box2 bg-gray-700/20 flex-shrink-0  flex w-[100vw]  flex-col items-center gap-x-8 gap-y-10 px-6 sm:gap-y-8 lg:px-8 xl:flex-row xl:items-stretch">
+      <div class="-mt-8 w-full max-w-2xl xl:-mb-8 xl:w-96 xl:flex-none">
+        <div class="relative aspect-2/1 h-full after:absolute after:inset-0 after:rounded-2xl after:inset-ring after:inset-ring-white/15 md:-mx-8 xl:mx-0 xl:aspect-auto">
+          <img src="./Image/16.jpg" alt="" class="absolute inset-0 size-full rounded-2xl bg-gray-800 object-cover shadow-2xl dark:bg-gray-700 dark:shadow-none" />
+        </div>
+      </div>
+
+      <div class="w-full  max-w-2xl xl:max-w-none xl:flex-auto xl:px-16 xl:py-24">
+        <figure class="relative isolate pt-6 sm:pt-12">
+          <svg viewBox="0 0 162 128" fill="none" aria-hidden="true" class="absolute top-0 left-0 -z-10 h-32 stroke-white/20">
+            <path id="b56e9dab-6ccb-4d32-ad02-6b4bb5d9bbeb" d="M65.5697 118.507L65.8918 118.89C68.9503 116.314 71.367 113.253 73.1386 109.71C74.9162 106.155 75.8027 102.28 75.8027 98.0919C75.8027 94.237 75.16 90.6155 73.8708 87.2314C72.5851 83.8565 70.8137 80.9533 68.553 78.5292C66.4529 76.1079 63.9476 74.2482 61.0407 72.9536C58.2795 71.4949 55.276 70.767 52.0386 70.767C48.9935 70.767 46.4686 71.1668 44.4872 71.9924L44.4799 71.9955L44.4726 71.9988C42.7101 72.7999 41.1035 73.6831 39.6544 74.6492C38.2407 75.5916 36.8279 76.455 35.4159 77.2394L35.4047 77.2457L35.3938 77.2525C34.2318 77.9787 32.6713 78.3634 30.6736 78.3634C29.0405 78.3634 27.5131 77.2868 26.1274 74.8257C24.7483 72.2185 24.0519 69.2166 24.0519 65.8071C24.0519 60.0311 25.3782 54.4081 28.0373 48.9335C30.703 43.4454 34.3114 38.345 38.8667 33.6325C43.5812 28.761 49.0045 24.5159 55.1389 20.8979C60.1667 18.0071 65.4966 15.6179 71.1291 13.7305C73.8626 12.8145 75.8027 10.2968 75.8027 7.38572C75.8027 3.6497 72.6341 0.62247 68.8814 1.1527C61.1635 2.2432 53.7398 4.41426 46.6119 7.66522C37.5369 11.6459 29.5729 17.0612 22.7236 23.9105C16.0322 30.6019 10.618 38.4859 6.47981 47.558L6.47976 47.558L6.47682 47.5647C2.4901 56.6544 0.5 66.6148 0.5 77.4391C0.5 84.2996 1.61702 90.7679 3.85425 96.8404L3.8558 96.8445C6.08991 102.749 9.12394 108.02 12.959 112.654L12.959 112.654L12.9646 112.661C16.8027 117.138 21.2829 120.739 26.4034 123.459L26.4033 123.459L26.4144 123.465C31.5505 126.033 37.0873 127.316 43.0178 127.316C47.5035 127.316 51.6783 126.595 55.5376 125.148L55.5376 125.148L55.5477 125.144C59.5516 123.542 63.0052 121.456 65.9019 118.881L65.5697 118.507Z" />
+            <use x="86" href="#b56e9dab-6ccb-4d32-ad02-6b4bb5d9bbeb" />
+          </svg>
+          <blockquote class="text-xl/8 font-semibold text-white sm:text-2xl/9 dark:text-gray-100">
+            <p class="gs_reveal_maskedLine">“They delivered a Ferrari straight to my villa in Èze — service was flawless.”</p>
+          </blockquote>
+          <figcaption class="mt-8 text-base">
+            <div class="font-semibold text-white dark:text-gray-500">Elena M., Milan</div>
+            <div class="mt-1 text-gray-300">Client</div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="mx-auto box2 bg-gray-700/20  flex-shrink-0 flex w-[100vw]  flex-col items-center gap-x-8 gap-y-10 px-6 sm:gap-y-8 lg:px-8 xl:flex-row xl:items-stretch">
+      <div class="-mt-8 w-full max-w-2xl xl:-mb-8 xl:w-96 xl:flex-none">
+        <div class="relative aspect-2/1 h-full after:absolute after:inset-0 after:rounded-2xl after:inset-ring after:inset-ring-white/15 md:-mx-8 xl:mx-0 xl:aspect-auto">
+          <img src="./Image/8.jpg" alt="" class="absolute inset-0 size-full rounded-2xl bg-gray-800 object-cover shadow-2xl dark:bg-gray-700 dark:shadow-none" />
+        </div>
+      </div>
+
+      <div class="w-full  max-w-2xl xl:max-w-none xl:flex-auto xl:px-16 xl:py-24">
+        <figure class="relative isolate pt-6 sm:pt-12">
+          <svg viewBox="0 0 162 128" fill="none" aria-hidden="true" class="absolute top-0 left-0 -z-10 h-32 stroke-white/20">
+            <path id="b56e9dab-6ccb-4d32-ad02-6b4bb5d9bbeb" d="M65.5697 118.507L65.8918 118.89C68.9503 116.314 71.367 113.253 73.1386 109.71C74.9162 106.155 75.8027 102.28 75.8027 98.0919C75.8027 94.237 75.16 90.6155 73.8708 87.2314C72.5851 83.8565 70.8137 80.9533 68.553 78.5292C66.4529 76.1079 63.9476 74.2482 61.0407 72.9536C58.2795 71.4949 55.276 70.767 52.0386 70.767C48.9935 70.767 46.4686 71.1668 44.4872 71.9924L44.4799 71.9955L44.4726 71.9988C42.7101 72.7999 41.1035 73.6831 39.6544 74.6492C38.2407 75.5916 36.8279 76.455 35.4159 77.2394L35.4047 77.2457L35.3938 77.2525C34.2318 77.9787 32.6713 78.3634 30.6736 78.3634C29.0405 78.3634 27.5131 77.2868 26.1274 74.8257C24.7483 72.2185 24.0519 69.2166 24.0519 65.8071C24.0519 60.0311 25.3782 54.4081 28.0373 48.9335C30.703 43.4454 34.3114 38.345 38.8667 33.6325C43.5812 28.761 49.0045 24.5159 55.1389 20.8979C60.1667 18.0071 65.4966 15.6179 71.1291 13.7305C73.8626 12.8145 75.8027 10.2968 75.8027 7.38572C75.8027 3.6497 72.6341 0.62247 68.8814 1.1527C61.1635 2.2432 53.7398 4.41426 46.6119 7.66522C37.5369 11.6459 29.5729 17.0612 22.7236 23.9105C16.0322 30.6019 10.618 38.4859 6.47981 47.558L6.47976 47.558L6.47682 47.5647C2.4901 56.6544 0.5 66.6148 0.5 77.4391C0.5 84.2996 1.61702 90.7679 3.85425 96.8404L3.8558 96.8445C6.08991 102.749 9.12394 108.02 12.959 112.654L12.959 112.654L12.9646 112.661C16.8027 117.138 21.2829 120.739 26.4034 123.459L26.4033 123.459L26.4144 123.465C31.5505 126.033 37.0873 127.316 43.0178 127.316C47.5035 127.316 51.6783 126.595 55.5376 125.148L55.5376 125.148L55.5477 125.144C59.5516 123.542 63.0052 121.456 65.9019 118.881L65.5697 118.507Z" />
+            <use x="86" href="#b56e9dab-6ccb-4d32-ad02-6b4bb5d9bbeb" />
+          </svg>
+          <blockquote class="text-xl/8 font-semibold text-white sm:text-2xl/9 dark:text-gray-100">
+            <p class="gs_reveal_maskedLine">“Driving a Porsche along the Corniche felt like a dream come true.”</p>
+          </blockquote>
+          <figcaption class="mt-8 text-base">
+            <div class="font-semibold text-white dark:text-gray-500">Richard T., London</div>
+            <div class="mt-1 text-gray-300">Client</div>
+          </figcaption>
+        </figure>
+        
+      </div>
+    </div>
+
+  </div>
+
+
+  </div>
+</div>
+
+<!-- Services / Highlights -->
+<section class="gs_reveal py-16 sm:py-24">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="dm-sans text-sm font-semibold tracking-tight sm:text-sm">What We Offer</h2>
+      <p class="gs_reveal_maskedLine text-[30px] leading-[120%] mt-4">Premium fleet, 24/7 concierge and tailored experiences across the Riviera.</p>
+    </div>
+    <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="rounded-2xl bg-gray-800/10 p-6">
+        <div class="flex items-center gap-3"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-2 4 4 8-8 4 4"/></svg><span class="font-semibold">Premium Fleet</span></div>
+        <p class="mt-2 text-sm">Latest supercars, immaculately maintained.</p>
+      </div>
+      <div class="rounded-2xl bg-gray-800/10 p-6">
+        <div class="flex items-center gap-3"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="font-semibold">24/7 Concierge</span></div>
+        <p class="mt-2 text-sm">Delivery and pickup anywhere on the Riviera.</p>
+      </div>
+      <div class="rounded-2xl bg-gray-800/10 p-6">
+        <div class="flex items-center gap-3"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg><span class="font-semibold">Full Insurance</span></div>
+        <p class="mt-2 text-sm">Comprehensive coverage for peace of mind.</p>
+      </div>
+      <div class="rounded-2xl bg-gray-800/10 p-6">
+        <div class="flex items-center gap-3"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7m0 0L2 9h7l-2 5H4zm16 0v7m0 0l2-5h-7l2 5h3z"/></svg><span class="font-semibold">Chauffeur Option</span></div>
+        <p class="mt-2 text-sm">Professional drivers for your events.</p>
+      </div>
+      <div class="rounded-2xl bg-gray-800/10 p-6">
+        <div class="flex items-center gap-3"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v7h7"/><path d="M21 21v-7h-7"/><path d="M3 21h7v-7"/><path d="M21 3h-7v7"/></svg><span class="font-semibold">Multi‑City Drop‑Off</span></div>
+        <p class="mt-2 text-sm">Cannes, Nice, Monaco, Saint‑Tropez.</p>
+      </div>
+      <div class="rounded-2xl bg-gray-800/10 p-6">
+        <div class="flex items-center gap-3"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6h-8l-2-2H4v16h16z"/></svg><span class="font-semibold">Tailored Experience</span></div>
+        <p class="mt-2 text-sm">From weekend getaways to film productions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gs_reveal py-2 sm:py-3 ">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <dl class="flex gap-x-8 gap-y-16 text-center lg:grid-cols-3">
+      <div class="mx-auto flex max-w-5xl flex-col gap-y-4">
+        <dt class="text-base/7 text-gray-500 ">Cars in Fleet</dt>
+        <dd class="order-first lg:text-5xl font-semibold tracking-tight sm:text-3xl ">6</dd>
+      </div>
+      <div class="mx-auto flex max-w-5xl flex-col gap-y-4">
+        <dt class="text-base/7 text-gray-500 ">Years of Experience</dt>
+        <dd class="order-first lg:text-5xl font-semibold tracking-tight sm:text-3xl ">+4</dd>
+      </div>
+      <div class="mx-auto flex max-w-5xl flex-col gap-y-4">
+        <dt class="text-base/7 text-gray-500 ">Riviera Locations</dt>
+        <dd class="order-first lg:text-5xl font-semibold tracking-tight sm:text-3xl ">5</dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+  
+   <!-- Team section -->
+    <div class="gs_reveal mx-auto mt-32 max-w-7xl px-6 sm:mt-40 lg:px-8">
+      <div class="mx-auto max-w-2xl lg:mx-0">
+        <h2 id="team" class="dm-sans text-sm font-semibold tracking-tight text-pretty sm:text-sm ">Meet the Team Behind the Wheel</h2>
+        <p class="gs_reveal_maskedLine text-[30px] leading-[120%] mt-6 text-lg/8 text-gray-900 ">Founded on Riviera hospitality and automotive passion, our team ensures every rental feels effortless and personal.</p>
+      </div>
+      <ul role="list" class="mx-auto mt-20 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-2 xl:grid-cols-2">
+        <li data-lag="0.1" class="gs_reveal_teamCards bg-gray-800/20 border-white border-1 rounded-3xl p-6">
+          <img src="./Image/team/3.jpg" alt="" class="aspect-14/13 w-full bg-contain rounded-2xl object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10" />
+          <h3 class="mt-6 text-[30px] leading-[120%] text-gray-400 pb-3 font-semibold tracking-tight dark:text-white">Julien Moreau</h3>
+          <p class=" text-lg/8 text-base/7  text-gray-100 pb-3  ">Founder & CEO</p>
+          <p class="flex pb-3 gap-2">   
+            <a href="#" class="   ">
+          <span class="sr-only">Facebook</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" fill-rule="evenodd" />
+          </svg>
+        </a>
+        <a href="#" class="   ">
+          <span class="sr-only">Instagram</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+            <path d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" fill-rule="evenodd" />
+          </svg>
+        </a>
+        <a href="#" class="   ">
+          <span class="sr-only">X</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+            <path d="M13.6823 10.6218L20.2391 3H18.6854L12.9921 9.61788L8.44486 3H3.2002L10.0765 13.0074L3.2002 21H4.75404L10.7663 14.0113L15.5685 21H20.8131L13.6819 10.6218H13.6823ZM11.5541 13.0956L10.8574 12.0991L5.31391 4.16971H7.70053L12.1742 10.5689L12.8709 11.5655L18.6861 19.8835H16.2995L11.5541 13.096V13.0956Z" />
+          </svg>
+        </a></p>
+          <p class="text-[16px] leading-[120%] text-sm/6 pb-3 text-gray-900 zodiak gs_reveal_maskedLine">20 years of automotive passion and luxury service expertise.</p>
+        </li>
+       
+        <li data-lag="0.5" class="gs_reveal_teamCards bg-gray-800/20 border-white border-1 rounded-3xl p-6">
+          <img src="./Image/team/2.jpg" alt="" class="aspect-14/13 w-full rounded-2xl object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10" />
+          <h3 class="mt-6 text-[30px] leading-[120%] text-gray-400 pb-3 font-semibold tracking-tight dark:text-white">Sophie Martinez</h3>
+          <p class=" text-lg/8 text-base/7  text-gray-100 pb-3">Guest Experience Manager</p>
+            <p class="flex pb-3 gap-2">   
+            <a href="#" class="   ">
+          <span class="sr-only">Facebook</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" fill-rule="evenodd" />
+          </svg>
+        </a>
+        <a href="#" class="   ">
+          <span class="sr-only">Instagram</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+            <path d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" fill-rule="evenodd" />
+          </svg>
+        </a>
+        <a href="#" class="   ">
+          <span class="sr-only">X</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+            <path d="M13.6823 10.6218L20.2391 3H18.6854L12.9921 9.61788L8.44486 3H3.2002L10.0765 13.0074L3.2002 21H4.75404L10.7663 14.0113L15.5685 21H20.8131L13.6819 10.6218H13.6823ZM11.5541 13.0956L10.8574 12.0991L5.31391 4.16971H7.70053L12.1742 10.5689L12.8709 11.5655L18.6861 19.8835H16.2995L11.5541 13.096V13.0956Z" />
+          </svg>
+        </a></p>
+          <p class="text-[16px] leading-[120%] text-sm/6 pb-3 text-gray-900 zodiak gs_reveal_maskedLine ">Ensures every rental feels effortless and personal.</p>
+        </li>
+       
+         
+      </ul>
+    </div>
+
+      <!-- Image section -->
+    <section class="mwg_effect008 items-end overflow-x-hidden sm:py-32  mt-16 sm:mt-16 xl:mx-auto  xl:px-8">
+            <div class=" text-base/7  lg:max-w-lg  pb-10">
+
+            <!-- <p class=" gs_reveal_split text-[30px] leading-[120%] px-6 mt-6">Our Latest Cars</p> -->
+    </div>
+    <div class="container flex size-fit h-[40vh] lg:h-[70vh] gap-2 cursor-grab select-none " >
+
+          <div class="card flex-shrink-0 w-xl     relative"><img src="./Image/Marquee/1.jpg" class=" w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/2.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"   alt=""></div>
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/3.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/4.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/5.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/6.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/7.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+
+        <!-- Duplicate for the infinite loop -->
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/1.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/2.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/3.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/4.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/5.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/6.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+        <div class="card flex-shrink-0 w-xl    relative"><img src="./Image/Marquee/7.jpg" class="w-full h-full  pointer-events-none block object-cover outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10"  alt=""></div>
+    </div>
+</section>
+
+<!-- Detail info -->
+<div class="">
+  <div class="mx-auto max-w-7xl px-6 py-24 sm:pt-32  lg:flex lg:items-center lg:justify-between lg:px-8">
+   <div>
+    <h2 class="max-w-2xl lg:text-[120px] gs_reveal_split  font-semibold tracking-tight text-gray-900 text-5xl ">
+      F.R. LUXURY CARS
+      <br />
+    </h2>
+          <p class="gs_reveal_maskedLine mt-8 lg:text-[30px] font-medium text-pretty text-gray-700 max-w-lg text-xl/8 dark:text-gray-900">Your trusted partner for luxury car rentals along the Côte d’Azur. Concierge delivery, tailored itineraries and a hand‑picked fleet across Nice, Cannes, Monaco and Saint‑Tropez.</p>
+</div>
+
+    <div class=" flex items-center gap-x-6 pt-6 lg:pt-0 lg:mt-0 lg:shrink-0">
+      <p class="gs_reveal_split lg:px-3.5 lg:py-2.5 lg:text-[42px] text-xl font-bold shadow-xs "> MONDAY-SATURDAY <br> 9am - 7pm</p>
+    
+    </div>
+    
+  </div>
+   <dl class=" grid px-6 grid-cols-1 gap-8 pb-32  sm:grid-cols-2 lg:grid-cols-4">
+        <div id="map" class="gs_reveal flex flex-col-reverse col-end-2 gap-1 lg:h-[50vh] lg:w-[50vw] h-[32vh] w-[50vw] rounded-2xl">
+        </div>
+        <div class="flex flex-col-reverse col-end-5 gap-1">
+          <div class="lg:flex gap-6">
+
+    <a href="#" class="text-gray-500 hover:text-gray-800  dark:hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24" fill="none" 
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-12 lucide lucide-phone-icon lucide-phone">
+              <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+             </a>
+             <a href="#" class="text-gray-500 hover:text-gray-800  dark:hover:text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-12 lucide lucide-mail-icon lucide-mail">
+            <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>
+          </svg>
+             </a>
+             <a href="#" class="text-gray-500 hover:text-gray-800  dark:hover:text-white">
+          <span class="sr-only">Instagram</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-12">
+            <path d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" fill-rule="evenodd" />
+          </svg>
+        </a>
+             <a href="#" class="text-gray-500 hover:text-gray-800  dark:hover:text-white">
+          <span class="sr-only">Facebook</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-12">
+            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" fill-rule="evenodd" />
+          </svg>
+        </a>
+          </div>
+        </div>
+        
+      </dl>
+</div>
+
+
+  </main>
+
+
+   
+  <!-- Footer -->
+  <footer class="">
+    <div class="mx-auto max-w-7xl overflow-hidden px-6 py-20 sm:py-24 lg:px-8">
+      <nav aria-label="Footer" class="-mb-6 flex flex-wrap justify-center gap-x-12 gap-y-3 text-sm/6">
+        <a href="#about" class="">About</a>
+        <a href="#Cars" class="">Our Cars</a>
+        <a href="#team" class="">Team</a>
+        <a href="#gallery" class="">Gallery</a>
+        <a href="#contact" class="">Contact</a>
+        <a href="#" class="">Services</a>
+      </nav>
+      <div class="mt-16 flex justify-center gap-x-10">
+        <a href="#" class="   ">
+          <span class="sr-only">Facebook</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" fill-rule="evenodd" />
+          </svg>
+        </a>
+        <a href="#" class="   ">
+          <span class="sr-only">Instagram</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+            <path d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" fill-rule="evenodd" />
+          </svg>
+        </a>
+        <a href="#" class="   ">
+          <span class="sr-only">X</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+            <path d="M13.6823 10.6218L20.2391 3H18.6854L12.9921 9.61788L8.44486 3H3.2002L10.0765 13.0074L3.2002 21H4.75404L10.7663 14.0113L15.5685 21H20.8131L13.6819 10.6218H13.6823ZM11.5541 13.0956L10.8574 12.0991L5.31391 4.16971H7.70053L12.1742 10.5689L12.8709 11.5655L18.6861 19.8835H16.2995L11.5541 13.096V13.0956Z" />
+          </svg>
+        </a>
+        <a href="#" class="   ">
+          <span class="sr-only">GitHub</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" fill-rule="evenodd" />
+          </svg>
+        </a>
+        <a href="#" class="   ">
+          <span class="sr-only">YouTube</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+            <path d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd" fill-rule="evenodd" />
+          </svg>
+        </a>
+      </div>
+      <p class=" mt-10 text-center text-sm/6  ">&copy; 2025 F.R. Luxury Cars. Open 7 Days a Week • Nice – Cannes – Monaco – Saint‑Tropez. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+</div>
+
+
+
+       <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+<script src="./gsap.min.js"></script>
+  <script src="./script.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+</body>
+</html>
+
+
+
+
+
